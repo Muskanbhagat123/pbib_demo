@@ -1,0 +1,50 @@
+table choose
+	lineageTag: 621f3829-2409-4d38-ad3c-4ec1f79d5862
+
+	column choose
+		lineageTag: 4b89e5fd-7adc-4c69-ba79-5f6ce0c393bb
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'choose Order'
+
+		relatedColumnDetails
+			groupByColumn: 'choose Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'choose Fields'
+		isHidden
+		lineageTag: 4d44dba9-6b26-4a4f-88ab-faed865c9ffb
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'choose Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'choose Order'
+		isHidden
+		formatString: 0
+		lineageTag: 82b15b83-627f-40db-83f9-e7f8affc75ab
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition choose = calculated
+		mode: import
+		source =
+				{
+				    ("Month Year", NAMEOF('Date_Dim'[Month Year]), 0),
+				    ("Total Orders", NAMEOF('olist_customers_dataset'[Total Orders]), 1),
+				    ("Total Revenue", NAMEOF('olist_customers_dataset'[Total Revenue]), 2),
+				    ("Total Customers", NAMEOF('olist_customers_dataset'[Total Customers]), 3)
+				}
+
+	annotation PBI_Id = b428a7d11f3f4f35aedef2c58bfd4da0
+

@@ -1,0 +1,48 @@
+table new
+	lineageTag: 9e6420a5-f9d3-4c8e-81e2-9b2e41c15052
+
+	column new
+		lineageTag: f9515019-8748-4728-aa54-bf819f53006c
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'new Order'
+
+		relatedColumnDetails
+			groupByColumn: 'new Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'new Fields'
+		isHidden
+		lineageTag: 307947ff-8a00-46e8-ac8f-f71048ff3eab
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'new Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'new Order'
+		isHidden
+		formatString: 0
+		lineageTag: 74b33e97-a1b8-418d-aaaa-0a7617585f89
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition new = calculated
+		mode: import
+		source =
+				{
+				    ("order_purchase_timestamp", NAMEOF('olist_orders_dataset'[order_purchase_timestamp]), 0),
+				    ("seller_city", NAMEOF('olist_sellers_dataset'[seller_city]), 1)
+				}
+
+	annotation PBI_Id = c3d5f1a5678b45d29255b3280263a371
+

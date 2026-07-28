@@ -1,0 +1,9 @@
+role 'Dynamic payment'
+	modelPermission: read
+
+	tablePermission 'Sheet1 (2)' = [Email] ==USERPRINCIPALNAME()
+
+	tablePermission olist_order_payments_dataset
+
+	annotation PBI_Id = 96b86e89d67246259257d1be7b14e3a3
+

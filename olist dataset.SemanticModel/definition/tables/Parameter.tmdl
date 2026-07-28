@@ -1,0 +1,48 @@
+table Parameter
+	lineageTag: bad79faf-db17-4d05-8067-254aae728a29
+
+	column Parameter
+		lineageTag: 9913a5e8-3bd4-4bfc-bb3f-09f04e8597a2
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Parameter Order'
+
+		relatedColumnDetails
+			groupByColumn: 'Parameter Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Parameter Fields'
+		isHidden
+		lineageTag: c9a4d18c-9bb7-4c1f-b716-d4a829188f7c
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Parameter Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Parameter Order'
+		isHidden
+		formatString: 0
+		lineageTag: 6122cfd3-4b56-4e1d-98c5-b9c21faed6bd
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Parameter = calculated
+		mode: import
+		source =
+				{
+				    ("order_purchase_timestamp", NAMEOF('olist_orders_dataset'[order_purchase_timestamp]), 0),
+				    ("seller_state", NAMEOF('olist_sellers_dataset'[seller_state]), 1)
+				}
+
+	annotation PBI_Id = ba2637c37b2f43cb8a35acc848c94ede
+

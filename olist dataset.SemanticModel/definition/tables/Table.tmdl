@@ -1,0 +1,22 @@
+table Table
+	lineageTag: cca5bb76-8b3f-4516-8d4d-c2adeba24463
+
+	column Column
+		formatString: 0
+		lineageTag: 756c2611-1aab-4bed-8257-0dc790dad941
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Column]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Table = calculated
+		mode: import
+		source = Row("Column", BLANK())
+
+	annotation PBI_Id = 2f3146688dbd478c84eda28f8ca150fd
+
+	annotation 436ba87b-9c83-4389-a31b-ebd06a36be98 = {"Expression":null}
+
+	annotation 277cc1b9-af89-4597-8e15-cacc25c0886b = To use special characters in a calculated table name, enclose the entire name in brackets ( [] ) and add a ] to any closing brackets in the name.
+

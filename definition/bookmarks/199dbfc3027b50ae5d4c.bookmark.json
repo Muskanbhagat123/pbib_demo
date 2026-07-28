@@ -1,0 +1,44 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/1.4.0/schema.json",
+  "displayName": "Home nav close",
+  "name": "199dbfc3027b50ae5d4c",
+  "options": {
+    "targetVisualNames": []
+  },
+  "explorationState": {
+    "version": "1.3",
+    "activeSection": "560f2a3029c80e1279b2",
+    "sections": {
+      "560f2a3029c80e1279b2": {
+        "visualContainers": {},
+        "visualContainerGroups": {
+          "adf7eb24a5cba5636259": {
+            "isHidden": true,
+            "children": {
+              "e2fb17288b78e8a38cad": {
+                "isHidden": false
+              }
+            }
+          }
+        }
+      }
+    },
+    "objects": {
+      "merge": {
+        "outspacePane": [
+          {
+            "properties": {
+              "expanded": {
+                "expr": {
+                  "Literal": {
+                    "Value": "false"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

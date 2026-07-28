@@ -1,0 +1,48 @@
+table ch
+	lineageTag: 4bd9517a-4ce7-4180-8e01-cb9c999ebb0c
+
+	column ch
+		lineageTag: cd850147-f0c8-4ace-b199-d6ef6da12e1e
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'ch Order'
+
+		relatedColumnDetails
+			groupByColumn: 'ch Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'ch Fields'
+		isHidden
+		lineageTag: f28411ea-f0bd-4da8-a9b7-8decac965aa7
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'ch Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'ch Order'
+		isHidden
+		formatString: 0
+		lineageTag: 8a47aa11-9ad2-4b53-963b-0ccd2d33c067
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition ch = calculated
+		mode: import
+		source =
+				{
+				    ("Month Year", NAMEOF('Date_Dim'[Month Year]), 0),
+				    ("total sales", NAMEOF('Choose Measure'[total sales]), 1)
+				}
+
+	annotation PBI_Id = 0cd7b1e6daa54ba2b13b571f3126da6d
+

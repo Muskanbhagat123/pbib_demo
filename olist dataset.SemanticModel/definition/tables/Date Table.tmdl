@@ -1,0 +1,40 @@
+table 'Date Table'
+	lineageTag: da4ca56d-6f2b-47ce-b9eb-ad5bf9c7474d
+
+	measure Revenue_Prevoiuos_Year = CALCULATE([Total Revenue],SAMEPERIODLASTYEAR('Date Table'[Date]))
+		lineageTag: 07bb2a41-b037-47d1-9617-c97007cb7311
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Revenue Growth %' = DIVIDE([Total Revenue]-[Revenue_Prevoiuos_Year],[Revenue_Prevoiuos_Year])
+		lineageTag: eef7b41b-0e0a-4faf-9d3d-5ae91a8bdd9e
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Measure
+		lineageTag: c8fa103f-3018-4374-8d28-63e8d4355f1c
+
+		annotation 43dbc3e8-3a1c-4b6f-9923-b49ff7d6691c = True
+
+	column Date
+		formatString: Long Date
+		lineageTag: c2ced2ed-a8ef-4a01-a68b-a17a3d7ed1dc
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		variation Variation
+			isDefault
+			relationship: 90a538f9-e304-4554-98f2-e90b7513b2c7
+			defaultHierarchy: LocalDateTable_f786cbd0-b4a6-4e51-ae36-f7e698e40a85.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition 'Date Table' = calculated
+		mode: import
+		source = CALENDAR(MIN(olist_orders_dataset[order_purchase_timestamp]),MAX(olist_orders_dataset[order_purchase_timestamp]))
+
+	annotation PBI_Id = 52ca9f2afa484a58bd730e28d71aa61d
+

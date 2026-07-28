@@ -1,0 +1,7 @@
+role 'payment type'
+	modelPermission: read
+
+	tablePermission olist_order_payments_dataset = [payment_type] == "boleto"
+
+	annotation PBI_Id = 38df2d8819794c1fa7b9784bde4c6c7a
+

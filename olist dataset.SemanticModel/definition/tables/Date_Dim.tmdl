@@ -1,0 +1,109 @@
+table Date_Dim
+	lineageTag: fc48b082-46e0-4230-87f1-d11ec915319a
+
+	column Date
+		formatString: General Date
+		lineageTag: 2be5e456-9e80-460a-b1f8-33b5af145cdf
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		variation Variation
+			isDefault
+			relationship: 690acea0-08b4-43fd-8f4b-d2fc1e496fde
+			defaultHierarchy: LocalDateTable_2258a7bf-29a3-462e-86f7-8f1e9e573b18.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year
+		formatString: 0
+		lineageTag: 9a30f271-a95e-40eb-91da-294f0e41160a
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Year]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month Number'
+		formatString: 0
+		lineageTag: cf81ed3c-f97e-4aa9-9d2a-91f61f836734
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Month Number]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month Name'
+		lineageTag: 64284e6b-a326-4c0a-84f6-f074c68fba59
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Month Name]
+		sortByColumn: 'Month Number'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month Year'
+		lineageTag: 4ae1840d-e828-42b4-a9c5-a1bae3981a2f
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Month Year]
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthYear_Key
+		formatString: 0
+		lineageTag: 0398c772-8a60-4acd-b087-70b157636ea4
+		summarizeBy: count
+		isNameInferred
+		sourceColumn: [MonthYear_Key]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quarter
+		lineageTag: 1f62ca3e-4775-4005-b23e-328aca15c79f
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Quarter]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Day
+		formatString: 0
+		lineageTag: 6305e35c-5b62-46f1-a976-f426287037f5
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Day]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Day Name'
+		lineageTag: ea08cbaa-1a43-47db-b0d2-9fea59218e68
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Day Name]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Date_Dim = calculated
+		mode: import
+		source = ```
+				
+				ADDCOLUMNS(
+				    CALENDAR(
+				        MIN(olist_orders_dataset[order_purchase_timestamp]),
+				        MAX(olist_orders_dataset[order_purchase_timestamp])
+				    ),
+				    "Year", YEAR([Date]),
+				    "Month Number", MONTH([Date]),
+				    "Month Name", FORMAT([Date], "MMM"),
+				    "Month Year", FORMAT([Date], "YYYY MMM"),
+				    "MonthYear_Key", YEAR([Date]) * 100 + MONTH([Date]),
+				    "Quarter", "Q" & FORMAT([Date], "Q"),
+				    "Day", DAY([Date]),
+				    "Day Name", FORMAT([Date], "DDD")
+				)
+				
+				```
+
+	annotation PBI_Id = 782be6b676114cab89605a5c67a4790c
+

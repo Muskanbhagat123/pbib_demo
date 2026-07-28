@@ -1,0 +1,16 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
+  "name": "1b3d6fd0b7cd04570cc6",
+  "position": {
+    "x": 0,
+    "y": 1.8518518518518516,
+    "z": 0,
+    "height": 711,
+    "width": 332.85714285714289,
+    "tabOrder": 9001
+  },
+  "visualGroup": {
+    "displayName": "Menu Objects",
+    "groupMode": "ScaleMode"
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/1.4.0/schema.json",
+  "displayName": "Dashborad Nav Close",
+  "name": "b35e1c2f7ac70ad83074",
+  "options": {
+    "targetVisualNames": []
+  },
+  "explorationState": {
+    "version": "1.3",
+    "activeSection": "989fb7fca8e82cd4404e",
+    "sections": {
+      "989fb7fca8e82cd4404e": {
+        "visualContainers": {},
+        "visualContainerGroups": {
+          "5c638e4104003c85d500": {
+            "isHidden": true,
+            "children": {
+              "2b96aae1e97857402900": {
+                "isHidden": false
+              }
+            }
+          }
+        }
+      }
+    },
+    "objects": {
+      "merge": {
+        "outspacePane": [
+          {
+            "properties": {
+              "expanded": {
+                "expr": {
+                  "Literal": {
+                    "Value": "false"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

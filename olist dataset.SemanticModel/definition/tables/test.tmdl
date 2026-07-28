@@ -1,0 +1,48 @@
+table test
+	lineageTag: b561d16b-eaa2-49ff-aeab-cf367fa9b14b
+
+	column test
+		lineageTag: 2058c425-c5ed-4195-8f68-d73583fc94ca
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'test Order'
+
+		relatedColumnDetails
+			groupByColumn: 'test Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'test Fields'
+		isHidden
+		lineageTag: 512291de-58da-4ff2-8125-94aadddb3403
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'test Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'test Order'
+		isHidden
+		formatString: 0
+		lineageTag: 70ebdc6a-d871-48f0-9993-8f76dd340fa2
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition test = calculated
+		mode: import
+		source =
+				{
+				    ("Month Name", NAMEOF('Date_Dim'[Month Name]), 0),
+				    ("customer_city", NAMEOF('olist_customers_dataset'[customer_city]), 1)
+				}
+
+	annotation PBI_Id = 437c92bf2f4e4024946770eea133a3ea
+

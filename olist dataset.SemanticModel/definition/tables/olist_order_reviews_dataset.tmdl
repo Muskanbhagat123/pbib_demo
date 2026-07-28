@@ -1,0 +1,87 @@
+table olist_order_reviews_dataset
+	lineageTag: 6dd73220-3cad-4d79-93e4-0ba8b5c15eae
+
+	column review_id
+		dataType: string
+		lineageTag: e77f7fe2-c229-4e2b-b564-133d0a86d707
+		summarizeBy: none
+		sourceColumn: review_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_id
+		dataType: string
+		lineageTag: 58a7bd46-b8b0-4e02-b27a-5d6a90a43fb1
+		summarizeBy: none
+		sourceColumn: order_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column review_score
+		dataType: int64
+		formatString: 0
+		lineageTag: 987a3101-ff2f-47b4-923f-81b0d0bc9aa5
+		summarizeBy: sum
+		sourceColumn: review_score
+
+		annotation SummarizationSetBy = Automatic
+
+	column review_comment_title
+		dataType: string
+		lineageTag: 55fec3a4-9182-4e02-82cb-356daec32f04
+		summarizeBy: none
+		sourceColumn: review_comment_title
+
+		annotation SummarizationSetBy = Automatic
+
+	column review_comment_message
+		dataType: string
+		lineageTag: 6ec7eda5-1593-4fdb-9133-00e247fc5944
+		summarizeBy: none
+		sourceColumn: review_comment_message
+
+		annotation SummarizationSetBy = Automatic
+
+	column review_creation_date
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 8018166d-cf6d-467b-92f0-729a32ae71ea
+		summarizeBy: none
+		sourceColumn: review_creation_date
+
+		variation Variation
+			isDefault
+			relationship: cc816f33-fefd-4e39-8fc3-1ec4da0343e3
+			defaultHierarchy: LocalDateTable_ea7cdd52-8c6e-45be-b6e8-5fb056af656a.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column review_answer_timestamp
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: ba6298ce-8520-48aa-bcc2-c4e22877409b
+		summarizeBy: none
+		sourceColumn: review_answer_timestamp
+
+		variation Variation
+			isDefault
+			relationship: 37f6848a-e47d-445c-9ad6-d819c9972f3f
+			defaultHierarchy: LocalDateTable_870a4bc5-a5a5-4b8b-a809-ac61eabcb009.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	partition olist_order_reviews_dataset = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\MuskanBhagat\OneDrive - Xebia\olist_order_reviews_dataset.csv"),[Delimiter=",", Columns=7, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"review_id", type text}, {"order_id", type text}, {"review_score", Int64.Type}, {"review_comment_title", type text}, {"review_comment_message", type text}, {"review_creation_date", type datetime}, {"review_answer_timestamp", type datetime}}),
+				    #"Removed Blank Rows" = Table.SelectRows(#"Changed Type", each not List.IsEmpty(List.RemoveMatchingItems(Record.FieldValues(_), {"", null})))
+				in
+				    #"Removed Blank Rows"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

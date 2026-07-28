@@ -1,0 +1,18 @@
+cultureInfo en-IN
+
+	linguisticMetadata =
+			{
+			  "Version": "1.0.0",
+			  "Language": "en-US",
+			  "Entities": {
+			    "olist_orders_dataset.order_purchase_timestamp": {
+			      "Binding": {
+			        "ConceptualEntity": "olist_orders_dataset",
+			        "ConceptualProperty": "order_purchase_timestamp"
+			      },
+			      "State": "Generated"
+			    }
+			  }
+			}
+		contentType: json
+

@@ -1,0 +1,48 @@
+table 'one at a single time'
+	lineageTag: 9f0850eb-dfca-4d80-b370-b4f71d3f10ed
+
+	column 'one at a single time'
+		lineageTag: 0f9aea47-7d1f-4e4c-abd9-e96b47191aea
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'one at a single time Order'
+
+		relatedColumnDetails
+			groupByColumn: 'one at a single time Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'one at a single time Fields'
+		isHidden
+		lineageTag: 997b4dd4-817a-4b88-8108-a9f8a4b0f780
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'one at a single time Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'one at a single time Order'
+		isHidden
+		formatString: 0
+		lineageTag: 7dd49bf6-4071-4a30-b7d6-5810ef7522e2
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'one at a single time' = calculated
+		mode: import
+		source =
+				{
+				    ("Weekend/Weekdays", NAMEOF('olist_orders_dataset'[Weekend/Weekdays]), 0),
+				    ("Total Customers", NAMEOF('olist_customers_dataset'[Total Customers]), 1)
+				}
+
+	annotation PBI_Id = 5053c4f89fe949e196651e6535edc2ba
+

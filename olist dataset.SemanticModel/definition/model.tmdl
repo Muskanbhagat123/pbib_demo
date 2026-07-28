@@ -1,0 +1,54 @@
+model Model
+	culture: en-IN
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-IN
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["olist_customers_dataset","olist_geolocation_dataset","olist_order_items_dataset","olist_order_payments_dataset","olist_order_reviews_dataset","olist_orders_dataset","olist_products_dataset","olist_sellers_dataset","product_category_name_translation","Sheet1","Sheet1 (2)"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table olist_customers_dataset
+ref table olist_geolocation_dataset
+ref table olist_order_items_dataset
+ref table DateTableTemplate_4f02c2a8-c459-4b45-96c8-26e1a4b07326
+ref table LocalDateTable_46aa38bc-be3f-4c57-bb08-81a4fa2a092e
+ref table olist_order_payments_dataset
+ref table olist_order_reviews_dataset
+ref table LocalDateTable_ea7cdd52-8c6e-45be-b6e8-5fb056af656a
+ref table LocalDateTable_870a4bc5-a5a5-4b8b-a809-ac61eabcb009
+ref table olist_orders_dataset
+ref table LocalDateTable_7c6df0ff-3afa-4514-9010-533685c06618
+ref table LocalDateTable_2144f785-ebd7-4d5b-9eef-162ea40f4eae
+ref table LocalDateTable_2e2ac097-a95d-4818-a11b-033a84e06c9f
+ref table LocalDateTable_dfb70217-c01b-449a-a50d-8da488926a61
+ref table olist_products_dataset
+ref table olist_sellers_dataset
+ref table product_category_name_translation
+ref table 'Date Table'
+ref table LocalDateTable_f786cbd0-b4a6-4e51-ae36-f7e698e40a85
+ref table Table
+ref table Date_Dim
+ref table LocalDateTable_2258a7bf-29a3-462e-86f7-8f1e9e573b18
+ref table 'Choose Measure'
+ref table 'one at a single time'
+ref table Parameter
+ref table 'Parameter 2'
+ref table choose
+ref table ch
+ref table new
+ref table test
+ref table 'Sheet1 (2)'
+ref table Sheet1
+ref table LocalDateTable_c0b4ccbc-6f3b-41ed-820e-8d0baa9e5e00
+
+ref role 'payment type'
+ref role credit_card
+ref role 'Dynamic payment'
+
+ref cultureInfo en-IN
+

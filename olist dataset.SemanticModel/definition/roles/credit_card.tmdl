@@ -1,0 +1,7 @@
+role credit_card
+	modelPermission: read
+
+	tablePermission olist_order_payments_dataset = [payment_type] == "credit_card"
+
+	annotation PBI_Id = 6adbfabcc76846e69746260c223636e6
+

@@ -1,0 +1,48 @@
+table 'Parameter 2'
+	lineageTag: e2a02992-a68a-407c-9084-6a399f7f9410
+
+	column Parameter
+		lineageTag: 71e10831-5268-49d5-9fb7-6f13b48ac36d
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Parameter Order'
+
+		relatedColumnDetails
+			groupByColumn: 'Parameter Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Parameter Fields'
+		isHidden
+		lineageTag: 629ea133-e1e5-45e4-ba09-6abb5dfa54b3
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Parameter Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Parameter Order'
+		isHidden
+		formatString: 0
+		lineageTag: 2bc81c3b-7405-4539-8674-8eeb36aec0a2
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Parameter 2' = calculated
+		mode: import
+		source =
+				{
+				    ("total sales", NAMEOF('Choose Measure'[total sales]), 0),
+				    ("order_purchase_timestamp", NAMEOF('olist_orders_dataset'[order_purchase_timestamp]), 1)
+				}
+
+	annotation PBI_Id = fc1e8ff0b63440b1a05252ada611e8f0
+

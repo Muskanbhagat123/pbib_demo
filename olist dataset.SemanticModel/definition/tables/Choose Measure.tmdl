@@ -1,0 +1,71 @@
+table 'Choose Measure'
+	lineageTag: 4114543a-c015-4beb-8600-5925393437d0
+
+	measure 'total sales' = SUM(olist_order_items_dataset[price])
+		lineageTag: 8751fe55-d555-4b2a-b93f-e4aa6ccab1f1
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Trend Metrics'
+		lineageTag: f9474267-df94-45f5-9473-c214651b21ca
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Choose Measure Order'
+
+		relatedColumnDetails
+			groupByColumn: 'Choose Measure Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Choose Measure Fields'
+		isHidden
+		lineageTag: 2c45a087-82a0-4454-a384-44a96699cc1d
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Choose Measure Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Choose Measure Order'
+		isHidden
+		formatString: 0
+		lineageTag: 28074551-c94b-4226-b7ba-e69fd65e7fb6
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'New Customers' = ```
+			
+			CALCULATE(
+			    DISTINCTCOUNT(olist_customers_dataset[customer_unique_id]),
+			    FILTER(
+			        VALUES(olist_customers_dataset[customer_unique_id]),
+			        CALCULATE(COUNTROWS(olist_orders_dataset)) = 1
+			    )
+			)
+			
+			```
+		formatString: 0
+		lineageTag: 78d43e04-fa81-4cee-844d-97e4c7483b5e
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Choose Measure' = calculated
+		mode: import
+		source =
+				{
+				    ("Total Customers", NAMEOF('olist_customers_dataset'[Total Customers]), 0),
+				    ("Total Orders", NAMEOF('olist_customers_dataset'[Total Orders]), 1),
+				    ("Total Revenue", NAMEOF('olist_customers_dataset'[Total Revenue]), 2)
+				}
+
+	annotation PBI_Id = 981d277f0d7d404cb31e890a56e3d699
+

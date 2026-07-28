@@ -1,0 +1,119 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.1.0/schema.json",
+  "themeCollection": {
+    "baseTheme": {
+      "name": "CY25SU11",
+      "reportVersionAtImport": {
+        "visual": "2.4.0",
+        "report": "3.0.0",
+        "page": "2.3.0"
+      },
+      "type": "SharedResources"
+    },
+    "customTheme": {
+      "name": "AccessibleTidal",
+      "reportVersionAtImport": {
+        "visual": "2.4.0",
+        "report": "3.0.0",
+        "page": "2.3.0"
+      },
+      "type": "SharedResources"
+    }
+  },
+  "objects": {
+    "section": [
+      {
+        "properties": {
+          "verticalAlignment": {
+            "expr": {
+              "Literal": {
+                "Value": "'Top'"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "outspacePane": [
+      {
+        "properties": {
+          "expanded": {
+            "expr": {
+              "Literal": {
+                "Value": "false"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "resourcePackages": [
+    {
+      "name": "SharedResources",
+      "type": "SharedResources",
+      "items": [
+        {
+          "name": "CY25SU11",
+          "path": "BaseThemes/CY25SU11.json",
+          "type": "BaseTheme"
+        },
+        {
+          "name": "AccessibleTidal",
+          "path": "BuiltInThemes/AccessibleTidal.json",
+          "type": "CustomTheme"
+        }
+      ]
+    },
+    {
+      "name": "RegisteredResources",
+      "type": "RegisteredResources",
+      "items": [
+        {
+          "name": "Screenshot_2026-01-07_11062647455762268923896.png",
+          "path": "Screenshot_2026-01-07_11062647455762268923896.png",
+          "type": "Image"
+        },
+        {
+          "name": "Screenshot_2026-01-07_11264123631891754638157.png",
+          "path": "Screenshot_2026-01-07_11264123631891754638157.png",
+          "type": "Image"
+        },
+        {
+          "name": "download8972171337527755.webp",
+          "path": "download8972171337527755.webp",
+          "type": "Image"
+        },
+        {
+          "name": "download_(1)8133516552329709.webp",
+          "path": "download_(1)8133516552329709.webp",
+          "type": "Image"
+        },
+        {
+          "name": "Screenshot_2026-02-02_1342135382801445684994.png",
+          "path": "Screenshot_2026-02-02_1342135382801445684994.png",
+          "type": "Image"
+        },
+        {
+          "name": "rating35902026038225776.jpg",
+          "path": "rating35902026038225776.jpg",
+          "type": "Image"
+        },
+        {
+          "name": "OIP648774524319854.webp",
+          "path": "OIP648774524319854.webp",
+          "type": "Image"
+        }
+      ]
+    }
+  ],
+  "settings": {
+    "useStylableVisualContainerHeader": true,
+    "exportDataMode": "AllowSummarized",
+    "defaultDrillFilterOtherVisuals": true,
+    "allowChangeFilterTypes": true,
+    "useEnhancedTooltips": true,
+    "filterPaneHiddenInEditMode": true,
+    "useDefaultAggregateDisplayName": true
+  }
+}

@@ -1,0 +1,150 @@
+table olist_orders_dataset
+	lineageTag: 3a263819-bf7b-41d4-a75c-5aafdb0c910e
+
+	column order_id
+		dataType: string
+		lineageTag: 0428b14d-4443-40e7-ba2f-1f84a990d27d
+		summarizeBy: none
+		sourceColumn: order_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_id
+		dataType: string
+		lineageTag: f82bcef0-d980-4ed5-a142-60aa7f3062cd
+		summarizeBy: none
+		sourceColumn: customer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_status
+		dataType: string
+		lineageTag: 85f384b2-4c40-4541-879b-9c13ded09e11
+		summarizeBy: none
+		sourceColumn: order_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_purchase_timestamp
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 7bb3d173-3402-4e22-be0a-53a7be83c870
+		summarizeBy: none
+		sourceColumn: order_purchase_timestamp
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_approved_at
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 54799ca2-0669-4b0d-a612-ed2f5c49b1d4
+		summarizeBy: none
+		sourceColumn: order_approved_at
+
+		variation Variation
+			isDefault
+			relationship: a2033ec3-b600-4a54-831b-5fa529778d70
+			defaultHierarchy: LocalDateTable_7c6df0ff-3afa-4514-9010-533685c06618.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_delivered_carrier_date
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 7afd1b86-0e84-4731-8f3f-907d2aedab13
+		summarizeBy: none
+		sourceColumn: order_delivered_carrier_date
+
+		variation Variation
+			isDefault
+			relationship: 52e68c0a-3f02-44d4-b8fa-47424c470fbb
+			defaultHierarchy: LocalDateTable_2144f785-ebd7-4d5b-9eef-162ea40f4eae.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_delivered_customer_date
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 50444632-5b46-49f2-adcb-0f09c8f49d0a
+		summarizeBy: none
+		sourceColumn: order_delivered_customer_date
+
+		variation Variation
+			isDefault
+			relationship: 23a10cf3-bf80-49c8-b6b0-eb475061c56f
+			defaultHierarchy: LocalDateTable_2e2ac097-a95d-4818-a11b-033a84e06c9f.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_estimated_delivery_date
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 0a080cf5-b5a6-4fbd-aaf0-3be5b8dc7878
+		summarizeBy: none
+		sourceColumn: order_estimated_delivery_date
+
+		variation Variation
+			isDefault
+			relationship: 2131c413-08be-4673-8c38-608400a39a95
+			defaultHierarchy: LocalDateTable_dfb70217-c01b-449a-a50d-8da488926a61.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Day of Week'
+		dataType: int64
+		formatString: 0
+		lineageTag: 7fcc7c71-978c-4b84-8e6d-bdcdbbb070b4
+		summarizeBy: sum
+		sourceColumn: Day of Week
+
+		annotation SummarizationSetBy = Automatic
+
+	column Weekend/Weekdays
+		dataType: string
+		lineageTag: ff4fb6fb-c0f4-49c1-bedd-de8d8444be99
+		summarizeBy: none
+		sourceColumn: Weekend/Weekdays
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Shipping Days'
+		dataType: string
+		lineageTag: 32d6e87c-fc2d-4863-ae13-9efdc19bd347
+		summarizeBy: none
+		sourceColumn: Shipping Days
+
+		annotation SummarizationSetBy = Automatic
+
+	column Days
+		dataType: int64
+		formatString: 0
+		lineageTag: 069e3e69-389b-40fe-ad32-7c13f62286a9
+		summarizeBy: sum
+		sourceColumn: Days
+
+		annotation SummarizationSetBy = Automatic
+
+	partition olist_orders_dataset = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\MuskanBhagat\OneDrive - Xebia\olist_orders_dataset.csv"),[Delimiter=",", Columns=8, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"order_id", type text}, {"customer_id", type text}, {"order_status", type text}, {"order_purchase_timestamp", type datetime}, {"order_approved_at", type datetime}, {"order_delivered_carrier_date", type datetime}, {"order_delivered_customer_date", type datetime}, {"order_estimated_delivery_date", type datetime}}),
+				    #"Filtered Rows" = Table.SelectRows(#"Changed Type", each ([order_delivered_carrier_date] <> null) and ([order_delivered_customer_date] <> null)),
+				    #"Removed Blank Rows" = Table.SelectRows(#"Filtered Rows", each not List.IsEmpty(List.RemoveMatchingItems(Record.FieldValues(_), {"", null}))),
+				    #"Inserted Day of Week" = Table.AddColumn(#"Removed Blank Rows", "Day of Week", each Date.DayOfWeek([order_purchase_timestamp]), Int64.Type),
+				    #"Added Conditional Column" = Table.AddColumn(#"Inserted Day of Week", "Weekend/Weekdays", each if [Day of Week] = 0 then "Weekend" else if [Day of Week] = 6 then "Weekend" else "Weekdays"),
+				    #"Filtered Rows1" = Table.SelectRows(#"Added Conditional Column", each ([#"Weekend/Weekdays"] = "Weekdays" or [#"Weekend/Weekdays"] = "Weekend")),
+				    #"Added Custom" = Table.AddColumn(#"Filtered Rows1", "Shipping Days", each [order_delivered_customer_date]-[order_purchase_timestamp]),
+				    #"Inserted Days" = Table.AddColumn(#"Added Custom", "Days", each Duration.Days([Shipping Days]), Int64.Type),
+				    #"Removed Columns" = Table.RemoveColumns(#"Inserted Days",{"Shipping Days", "Days"}),
+				    #"Added Custom1" = Table.AddColumn(#"Removed Columns", "Shipping Days", each [order_delivered_customer_date]-[order_purchase_timestamp]),
+				    #"Inserted Days1" = Table.AddColumn(#"Added Custom1", "Days", each Duration.Days([Shipping Days]), Int64.Type)
+				in
+				    #"Inserted Days1"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+
